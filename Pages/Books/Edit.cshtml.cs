@@ -48,59 +48,59 @@ namespace Lescai_Daniela_Lab2.Pages.Books
                 "PublisherName",
                 Book.PublisherID
             );
-             ViewData["AuthorsID"] = new SelectList(
-                _context.Set<Lescai_Daniela_Lab2.Models.Authors>(),
-                "ID",
-                "FullName",
-                Book.AuthorsID
-            );
-            
+            ViewData["AuthorsID"] = new SelectList(
+               _context.Set<Lescai_Daniela_Lab2.Models.Authors>(),
+               "ID",
+               "FullName",
+               Book.AuthorsID
+           );
+
             return Page();
         }
 
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more information, see https://aka.ms/RazorPagesCRUD.
-       public async Task<IActionResult> OnPostAsync(
-    int? id, string[] selectedCategories)
-{
-    if (id == null)
-    {
-        return NotFound();
-    }
+        public async Task<IActionResult> OnPostAsync(
+     int? id, string[] selectedCategories)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
 
-    var bookToUpdate = await _context.Book
-        .Include(i => i.Author)
-        .Include(i => i.Publisher)
-        .Include(i => i.BookCategories)
-            .ThenInclude(i => i.Category)
-        .FirstOrDefaultAsync(s => s.id == id);
+            var bookToUpdate = await _context.Book
+                .Include(i => i.Author)
+                .Include(i => i.Publisher)
+                .Include(i => i.BookCategories)
+                    .ThenInclude(i => i.Category)
+                .FirstOrDefaultAsync(s => s.id == id);
 
-    if (bookToUpdate == null)
-    {
-        return NotFound();
-    }
+            if (bookToUpdate == null)
+            {
+                return NotFound();
+            }
 
-    if (await TryUpdateModelAsync<Book>(
-        bookToUpdate,
-        "Book",
-        i => i.Title,
-        i => i.AuthorsID,
-        i => i.Price,
-        i => i.PublishingDate,
-        i => i.PublisherID))
-    {
-        UpdateBookCategories(
-            _context, selectedCategories, bookToUpdate);
+            if (await TryUpdateModelAsync<Book>(
+                bookToUpdate,
+                "Book",
+                i => i.Title,
+                i => i.AuthorsID,
+                i => i.Price,
+                i => i.PublishingDate,
+                i => i.PublisherID))
+            {
+                UpdateBookCategories(
+                    _context, selectedCategories, bookToUpdate);
 
-        await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
 
-        return RedirectToPage("./Index");
-    }
+                return RedirectToPage("./Index");
+            }
 
-   UpdateBookCategories(_context, selectedCategories, bookToUpdate);
-    PopulateAssignedCategoryData(_context, bookToUpdate);
-    return Page();
-}
-    
+            UpdateBookCategories(_context, selectedCategories, bookToUpdate);
+            PopulateAssignedCategoryData(_context, bookToUpdate);
+            return Page();
+        }
+
     }
 }

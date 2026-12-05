@@ -30,7 +30,7 @@ namespace Lescai_Daniela_Lab2.Pages.Authors
                 return NotFound();
             }
 
-            var authors =  await _context.Author.FirstOrDefaultAsync(m => m.ID == id);
+            var authors = await _context.Author.FirstOrDefaultAsync(m => m.ID == id);
             if (authors == null)
             {
                 return NotFound();

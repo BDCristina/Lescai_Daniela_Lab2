@@ -19,7 +19,7 @@ namespace Lescai_Daniela_Lab2.Pages.Authors
             _context = context;
         }
 
-        public IList<Lescai_Daniela_Lab2.Models.Authors> Authors { get;set; } = default!;
+        public IList<Lescai_Daniela_Lab2.Models.Authors> Authors { get; set; } = default!;
 
         public async Task OnGetAsync()
         {

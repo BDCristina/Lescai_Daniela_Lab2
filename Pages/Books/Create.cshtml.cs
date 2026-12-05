@@ -21,7 +21,7 @@ namespace Lescai_Daniela_Lab2.Pages.Books
         }
 
         public IActionResult OnGet()
-        {   
+        {
             ViewData["PublisherID"] = new SelectList(
                 _context.Set<Publisher>(),
                 "ID",
@@ -43,8 +43,8 @@ namespace Lescai_Daniela_Lab2.Pages.Books
         public Book Book { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
- public async Task<IActionResult> OnPostAsync(
-            string[] selectedCategories)
+        public async Task<IActionResult> OnPostAsync(
+                   string[] selectedCategories)
         {
             var newBook = new Book();
 
