@@ -32,6 +32,8 @@ namespace Lescai_Daniela_Lab2.Pages.Books
             var book = await _context.Book
                 .Include(b => b.Publisher)
                 .Include(b => b.Author)
+                .Include(b => b.BookCategories)
+                    .ThenInclude(b => b.Category)
                 .FirstOrDefaultAsync(m => m.id == id);
 
             if (book is not null)
