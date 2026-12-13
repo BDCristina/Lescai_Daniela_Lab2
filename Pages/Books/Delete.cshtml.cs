@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Lescai_Daniela_Lab2.Data;
 using Lescai_Daniela_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lescai_Daniela_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly Lescai_Daniela_Lab2.Data.BookContext _context;
